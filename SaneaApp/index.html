@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SaneaApp Mobile</title>
+    <!-- Script que ativa o Tailwind CSS automaticamente -->
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 flex justify-center items-center min-h-screen m-0 p-0 font-sans">
+
+    <!-- TELA DO IPHONE 16 (Tamanho exato do seu Figma: 393x846) -->
+    <div class="w-[393px] h-[846px] bg-[#F8FAFC] rounded-[40px] shadow-2xl overflow-hidden flex flex-col justify-between relative border border-slate-700">
+        
+        <!-- 1. BARRA SUPERIOR (VERDE SANEAAPP) -->
+        <div class="bg-[#02A69A] p-5 pt-8 text-white flex items-center gap-3 shadow-sm">
+            <div class="w-8 h-8 bg-white/20 rounded-lg flex justify-center items-center font-bold text-lg">+</div>
+            <div>
+                <span class="text-xl font-bold block leading-none">SaneaApp</span>
+                <span class="text-[10px] opacity-80">Saneamento Básico - Recife</span>
+            </div>
+        </div>
+
+        <!-- 2. CONTEÚDO CENTRAL (COM SCROLL INTERNO) -->
+        <div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
+            
+            <!-- CARD AZUL: BEM-VINDO -->
+            <div class="bg-[#1E3A8A] text-white p-5 rounded-3xl shadow-sm">
+                <h2 class="text-base font-bold mb-1">Bem-vindo ao SaneaApp</h2>
+                <p class="text-[11px] opacity-90 leading-relaxed">Conectando comunidades e ONGs para melhorar o saneamento básico em Recife.</p>
+            </div>
+
+            <!-- CARD BRANCO: AJUDA URGENTE -->
+            <div class="bg-white p-4 rounded-3xl shadow-sm border border-gray-100 flex flex-col gap-2">
+                <div class="flex items-center gap-1.5 text-red-500 font-bold text-xs">
+                    <span>❤️</span>
+                    <span>Ajuda Urgente Necessária</span>
+                </div>
+                <p class="text-[11px] text-gray-500 leading-snug">47 famílias perderam tudo nas enchentes. Doe roupas, móveis ou itens básicos.</p>
+                <button class="w-full bg-red-500 text-white text-xs font-bold py-2.5 rounded-xl mt-1 hover:bg-red-600 transition">
+                    Ver Como Ajudar
+                </button>
+            </div>
+
+            <!-- GRID DOS CONTADORES (4 CARDS) -->
+            <div class="grid grid-cols-2 gap-3">
+                <!-- Card 1 -->
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <span class="text-lg">⛵</span>
+                    <h3 class="text-lg font-black text-gray-800 mt-0.5">247</h3>
+                    <p class="text-[9px] text-gray-400">Denúncias Ativas</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <span class="text-lg">❤️</span>
+                    <h3 class="text-lg font-black text-gray-800 mt-0.5">47</h3>
+                    <p class="text-[9px] text-gray-400">Famílias Precisam</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <span class="text-lg">🩺</span>
+                    <h3 class="text-lg font-black text-gray-800 mt-0.5">5</h3>
+                    <p class="text-[9px] text-gray-400">ONGs Parceiras</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 text-center">
+                    <span class="text-lg">📈</span>
+                    <h3 class="text-lg font-black text-gray-800 mt-0.5">143</h3>
+                    <p class="text-[9px] text-gray-400">Resolvidos</p>
+                </div>
+            </div>
+
+            <!-- TÍTULO SEÇÃO INFERIOR -->
+            <div class="mt-1">
+                <h4 class="text-xs font-bold text-gray-700 uppercase tracking-wider">Denúncias Recentes</h4>
+            </div>
+
+        </div>
+
+        <!-- 3. BARRA DE NAVEGAÇÃO INFERIOR FIXA -->
+        <div class="bg-white border-t border-gray-100 p-3 pb-6 flex justify-around items-center text-[9px] text-gray-400 font-semibold shadow-inner">
+            <div class="text-[#02A69A] flex flex-col items-center gap-0.5 cursor-pointer">
+                <span class="text-base">🏠</span><span>Início</span>
+            </div>
+            <div class="flex flex-col items-center gap-0.5 cursor-pointer">
+                <span class="text-base">📢</span><span>Denúncias</span>
+            </div>
+            <div class="flex flex-col items-center gap-0.5 cursor-pointer">
+                <span class="text-base">❤️</span><span>Doações</span>
+            </div>
+            <div class="flex flex-col items-center gap-0.5 cursor-pointer">
+                <span class="text-base">🏢</span><span>ONGs</span>
+            </div>
+            <div class="flex flex-col items-center gap-0.5 cursor-pointer">
+                <span class="text-base">💬</span><span>Comunidade</span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
