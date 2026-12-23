@@ -9,21 +9,23 @@
 </head>
 <body class="bg-slate-900 flex justify-center items-center min-h-screen m-0 p-0 font-sans">
 
-    <!-- TELA DO IPHONE 16 (Tamanho exato do seu Figma: 393x846) -->
+    <!-- TELA DO IPHONE -->
     <div class="w-[393px] h-[846px] bg-[#F8FAFC] rounded-[40px] shadow-2xl overflow-hidden flex flex-col justify-between relative border border-slate-700">
-        
+
         <!-- 1. BARRA SUPERIOR (VERDE SANEAAPP) -->
         <div class="bg-[#02A69A] p-5 pt-8 text-white flex items-center gap-3 shadow-sm">
             <div class="w-8 h-8 bg-white/20 rounded-lg flex justify-center items-center font-bold text-lg">+</div>
-            <div>
+            <div class="flex-1">
                 <span class="text-xl font-bold block leading-none">SaneaApp</span>
                 <span class="text-[10px] opacity-80">Saneamento Básico - Recife</span>
             </div>
+            <!-- Badge Kotlin -->
+            <span class="text-[9px] font-bold bg-white/20 px-2 py-1 rounded-full tracking-wide">Kotlin</span>
         </div>
 
         <!-- 2. CONTEÚDO CENTRAL (COM SCROLL INTERNO) -->
         <div class="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
-            
+
             <!-- CARD AZUL: BEM-VINDO -->
             <div class="bg-[#1E3A8A] text-white p-5 rounded-3xl shadow-sm">
                 <h2 class="text-base font-bold mb-1">Bem-vindo ao SaneaApp</h2>
@@ -47,26 +49,43 @@
                 <!-- Card 1 -->
                 <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 text-center">
                     <span class="text-lg">⛵</span>
-                    <h3 class="text-lg font-black text-gray-800 mt-0.5">247</h3>
+                    <h3 class="text-lg font-black text-gray-800 mt-0.5" id="denuncias-ativas">247</h3>
                     <p class="text-[9px] text-gray-400">Denúncias Ativas</p>
                 </div>
                 <!-- Card 2 -->
                 <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 text-center">
                     <span class="text-lg">❤️</span>
-                    <h3 class="text-lg font-black text-gray-800 mt-0.5">47</h3>
+                    <h3 class="text-lg font-black text-gray-800 mt-0.5" id="familias-precisam">47</h3>
                     <p class="text-[9px] text-gray-400">Famílias Precisam</p>
                 </div>
                 <!-- Card 3 -->
                 <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 text-center">
                     <span class="text-lg">🩺</span>
-                    <h3 class="text-lg font-black text-gray-800 mt-0.5">5</h3>
+                    <h3 class="text-lg font-black text-gray-800 mt-0.5" id="ongs-parceiras">5</h3>
                     <p class="text-[9px] text-gray-400">ONGs Parceiras</p>
                 </div>
                 <!-- Card 4 -->
                 <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 text-center">
                     <span class="text-lg">📈</span>
-                    <h3 class="text-lg font-black text-gray-800 mt-0.5">143</h3>
+                    <h3 class="text-lg font-black text-gray-800 mt-0.5" id="resolvidos">143</h3>
                     <p class="text-[9px] text-gray-400">Resolvidos</p>
+                </div>
+            </div>
+
+            <!-- CARD KOTLIN: STACK DO PROJETO -->
+            <div class="bg-[#7F52FF]/10 border border-[#7F52FF]/30 p-4 rounded-3xl flex flex-col gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-[#7F52FF] text-white text-[11px] font-black flex items-center justify-center">K</span>
+                    <h3 class="text-xs font-bold text-[#5B3FD6]">Desenvolvido em Kotlin</h3>
+                </div>
+                <p class="text-[10px] text-gray-600 leading-snug">
+                    App Android nativo com <strong>Jetpack Compose</strong> e API em <strong>Ktor</strong>.
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-0.5">
+                    <span class="text-[9px] font-semibold bg-white text-[#5B3FD6] px-2 py-0.5 rounded-full border border-[#7F52FF]/30">Kotlin</span>
+                    <span class="text-[9px] font-semibold bg-white text-[#5B3FD6] px-2 py-0.5 rounded-full border border-[#7F52FF]/30">Jetpack Compose</span>
+                    <span class="text-[9px] font-semibold bg-white text-[#5B3FD6] px-2 py-0.5 rounded-full border border-[#7F52FF]/30">Ktor</span>
+                    <span class="text-[9px] font-semibold bg-white text-[#5B3FD6] px-2 py-0.5 rounded-full border border-[#7F52FF]/30">Coroutines</span>
                 </div>
             </div>
 
@@ -97,6 +116,43 @@
         </div>
 
     </div>
+
+    <!--
+      SIMULAÇÃO DA CAMADA KOTLIN (Ktor)
+      No projeto real, esses dados viriam de uma API escrita em Kotlin.
+      Exemplo de endpoint em Ktor:
+
+        @Serializable
+        data class DashboardStats(
+            val denunciasAtivas: Int,
+            val familiasPrecisam: Int,
+            val ongsParceiras: Int,
+            val resolvidos: Int
+        )
+
+        routing {
+            get("/api/dashboard") {
+                call.respond(DashboardStats(247, 47, 5, 143))
+            }
+        }
+
+      No app Android (Kotlin + Compose), o consumo seria com Retrofit/Ktor Client
+      dentro de uma ViewModel usando corrotinas.
+    -->
+    <script>
+        // Simula a resposta da API Kotlin/Ktor para atualizar os contadores
+        const respostaKotlin = {
+            denunciasAtivas: 247,
+            familiasPrecisam: 47,
+            ongsParceiras: 5,
+            resolvidos: 143
+        };
+
+        document.getElementById('denuncias-ativas').textContent = respostaKotlin.denunciasAtivas;
+        document.getElementById('familias-precisam').textContent = respostaKotlin.familiasPrecisam;
+        document.getElementById('ongs-parceiras').textContent = respostaKotlin.ongsParceiras;
+        document.getElementById('resolvidos').textContent = respostaKotlin.resolvidos;
+    </script>
 
 </body>
 </html>
